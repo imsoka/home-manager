@@ -12,10 +12,11 @@
       url = "github:albert-araque/ratatidy";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Metadatos de la última release de LearnHarness (versión y AppImage con su
-    # sha256). `nix flake update learnharness-release` la refresca.
+    # Feed de la última release de LearnHarness (versión y sha512 del AppImage).
+    # Solo cambia cuando sale una release, así que `nix flake update` actualiza la
+    # app sin que el hash del lock caduque solo (la API de releases sí cambiaba).
     learnharness-release = {
-      url = "file+https://api.github.com/repos/amosblomqvist/learnharness/releases/latest";
+      url = "file+https://github.com/amosblomqvist/learnharness/releases/latest/download/latest-linux.yml";
       flake = false;
     };
   };
