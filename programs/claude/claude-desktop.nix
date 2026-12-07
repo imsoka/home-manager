@@ -8,13 +8,16 @@ let
   schemas = p: "${p}/share/gsettings-schemas/${p.name}";
   # El paquete no usa wrapGAppsHook: sin el esquema org.gtk.Settings.FileChooser
   # el selector de carpetas de GTK aborta la app al abrirse.
+  # Sin XDG_CURRENT_DESKTOP (niri) Chromium no detecta gnome-keyring y guarda
+  # la sesión en texto plano sin persistirla: pide autorizar en cada arranque.
   wrapped = pkgs.symlinkJoin {
     name = "claude-desktop";
     paths = [ base ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/claude-desktop \
-        --prefix XDG_DATA_DIRS : ${schemas pkgs.gtk3}:${schemas pkgs.gsettings-desktop-schemas}
+        --prefix XDG_DATA_DIRS : ${schemas pkgs.gtk3}:${schemas pkgs.gsettings-desktop-schemas} \
+        --add-flags --password-store=gnome-libsecret
     '';
   };
 in
