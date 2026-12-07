@@ -1,15 +1,15 @@
 { ... }:
 
-# Longshot: Ocarina of Time (Switch 2) recompilado de forma nativa. Se compila
-# desde /games/Longshot-src con el devShell .#longshot de ~/.config/nixos, hacia
-# /games/Longshot; el comando `longshot` (sistema) lo arranca con Vulkan en la ruta.
+# Longshot: Ocarina of Time (Switch 2) recompilado de forma nativa. /games/Longshot
+# es su carpeta de versión (builder oficial, builds/, profile/); el comando
+# `longshot` (sistema) arranca el builder, que compila si hace falta y lanza el juego.
 let
   launch = "/run/current-system/sw/bin/longshot";
 in {
   xdg.desktopEntries.longshot = {
     name = "The Legend of Zelda: Ocarina of Time (Longshot)";
     exec = launch;
-    icon = "/games/Longshot-src/assets/longshot.png";
+    icon = "/games/Longshot/builds/default/data/longshot.png";
     categories = [ "Game" ];
   };
 
