@@ -12,6 +12,11 @@
       url = "github:albert-araque/ratatidy";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Claude Desktop: reempaqueta el .deb oficial de Anthropic para Linux
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Feed de la última release de LearnHarness (versión y sha512 del AppImage).
     # Solo cambia cuando sale una release, así que `nix flake update` actualiza la
     # app sin que el hash del lock caduque solo (la API de releases sí cambiaba).
@@ -21,7 +26,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ratatidy, learnharness-release, ... }:
+  outputs = { nixpkgs, home-manager, ratatidy, claude-desktop, learnharness-release, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -68,10 +73,11 @@
       # Personal: home-manager switch --flake .#soka
       homeConfigurations."soka" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        extraSpecialArgs = { inherit ratatidy learnharnessRelease; };
+        extraSpecialArgs = { inherit ratatidy claude-desktop learnharnessRelease; };
         modules = [
           ./home.nix
           ./programs/ratatidy/ratatidy.nix
+          ./programs/claude/claude-desktop.nix
           ./programs/noctalia/gaming.nix
           ./programs/steam/steam.nix
           ./programs/discord/discord.nix
