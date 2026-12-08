@@ -29,7 +29,7 @@ in {
     procps       # gamer-mode: pgrep, pkill; nvtop: pkill, kill
     # discord-voice: puente RPC; nvtop (sus gráficas usan Pillow)
     (python3.withPackages (ps: [ ps.pillow ]))
-    nvtopPackages.nvidia  # nvtop: monitor de GPU (con soporte NVIDIA)
+    nvtop                 # nvtop: monitor de GPU (con soporte NVIDIA)
     mangohud     # overlay de rendimiento para los juegos
   ];
 }
