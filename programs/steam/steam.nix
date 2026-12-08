@@ -53,4 +53,12 @@ in {
     };
     Install.WantedBy = [ "graphical-session.target" ];
   };
+
+  # Project Zomboid (GLFW) solo acepta mandos con mapeo exacto por GUID, y el
+  # Xbox virtual de Moonshine lleva versión 0x0100, que su gamecontrollerdb no
+  # tiene. Esta ruta la lee además de la suya. Mapeo del Xbox One de Linux:
+  # mismos botones y ejes que el mando virtual.
+  home.file."Zomboid/joypads/gamecontrollerdb.txt".text = ''
+    030000005e040000dd02000000010000,Moonshine Xbox One,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b2,y:b3,platform:Linux,
+  '';
 }
